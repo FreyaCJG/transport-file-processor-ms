@@ -1,11 +1,10 @@
 package com.freyasdash.transport_file_processor_ms.mapper
 
 import com.freyasdash.transport_file_processor_ms.exception.TransportDetailMappingException
-import com.freyasdash.transport_file_processor_ms.model.PersonalTransportDetail
+import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.shouldBe
-import io.kotest.assertions.throwables.shouldThrow
 import org.junit.jupiter.api.Test
 
 class TransportDetailMapperTest {
@@ -54,7 +53,7 @@ class TransportDetailMapperTest {
 
         shouldThrow<TransportDetailMappingException> {
             mapper.convertToPersonalDetails(inputWithMissingField)
-        }.message shouldBe "Error while mapping transport details: java.lang.RuntimeException :: Incomplete details for a personal record: [18148426-89e1-11ee-b9d1-0242ac120002, 1X1D14, John Smith, Likes Apricots, Rides A Bike]"
+        }.message shouldBe "Error while mapping transport details: com.freyasdash.transport_file_processor_ms.exception.TransportDetailMappingException :: Incomplete details for a personal record: [18148426-89e1-11ee-b9d1-0242ac120002, 1X1D14, John Smith, Likes Apricots, Rides A Bike]"
     }
 
     @Test
@@ -78,6 +77,6 @@ class TransportDetailMapperTest {
 
         shouldThrow<TransportDetailMappingException> {
             mapper.convertToPersonalDetails(inputWithEmptyRecord)
-        }.message shouldBe "Error while mapping transport details: java.lang.RuntimeException :: Incomplete details for a personal record: []"
+        }.message shouldBe "Error while mapping transport details: com.freyasdash.transport_file_processor_ms.exception.TransportDetailMappingException :: Incomplete details for a personal record: []"
     }
 }
