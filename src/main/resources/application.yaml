@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: transport-file-processor-ms
+
+server:
+  port: 8080
+  servlet.context-path: /v1/transport-file-processor
+
+transport-file-processor:
+  validation:
+    enabled: true
+logging:
+  level:
+    root: INFO
